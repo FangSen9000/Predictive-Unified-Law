@@ -6,7 +6,7 @@ task,model,native,change_a,change_b,deep_pool
 010,VAR d30,native,code-permfrac-0.25,code-permfrac-1.00,
 012,MaskGIT,native,code-permfrac-0.25,code-permfrac-1.00,
 013,LlamaGen-L,native,code-permfrac-0.25,code-permfrac-1.00,
-014,ImageGPT small,native,code-permfrac-0.25,code-permfrac-1.00,
+014,ImageGPT small,native,code-permfrac-0.25,code-permfrac-1.00,cifar10
 015,DDPM CIFAR-10,native,givens-15,givens-90,cifar10
 016,Stable Video Diffusion XT,native,givens-15,givens-90,
 017,InstructPix2Pix,native,givens-15,givens-90,
@@ -14,9 +14,9 @@ task,model,native,change_a,change_b,deep_pool
 018-text,Show-o 512,native,code-permfrac-0.25,code-permfrac-1.00,
 019-action,EasyWAM-Unified-Wan2.2,native,givens-15,givens-90,
 019-video,EasyWAM-Unified-Wan2.2,native,givens-15,givens-90,
-020,ResNet-50,native,space-hflip,code-permfrac-1.00,
-021,ViT-B/16,native,space-hflip,code-permfrac-1.00,
-022,ConvNeXt-Tiny,native,space-hflip,code-permfrac-1.00,
+020,ResNet-50,native,space-hflip,code-permfrac-1.00,imagenette
+021,ViT-B/16,native,space-hflip,code-permfrac-1.00,imagenette
+022,ConvNeXt-Tiny,native,space-hflip,code-permfrac-1.00,imagenette
 023,U-Net,native,space-hflip,space-perm,
 024,DeepLabV3 ResNet-50,native,code-permfrac-0.25,code-permfrac-1.00,
 026,I-JEPA ViT-H/14,native,givens-15,givens-90,
@@ -28,18 +28,18 @@ task,model,native,change_a,change_b,deep_pool
 032,Pythia 2.8B,native,code-permfrac-0.25,code-permfrac-1.00,
 033,Pythia 6.9B,native,code-permfrac-0.25,code-permfrac-1.00,
 034,Pythia 12B,native,code-permfrac-0.25,code-permfrac-1.00,
-035,GPT-2 small,native,code-permfrac-0.25,code-permfrac-1.00,
+035,GPT-2 small,native,code-permfrac-0.25,code-permfrac-1.00,wikitext
 036,GPT-2 medium,native,code-permfrac-0.25,code-permfrac-1.00,
 037,GPT-2 large,native,code-permfrac-0.25,code-permfrac-1.00,
 038,GPT-2 XL,native,code-permfrac-0.25,code-permfrac-1.00,
-039,OPT 125M,native,code-permfrac-0.25,code-permfrac-1.00,
+039,OPT 125M,native,code-permfrac-0.25,code-permfrac-1.00,wikitext
 040,OPT 350M,native,code-permfrac-0.25,code-permfrac-1.00,
 041,OPT 1.3B,native,code-permfrac-0.25,code-permfrac-1.00,
 042,T5 small,native,code-permfrac-0.25,code-permfrac-1.00,
 043,T5 base,native,code-permfrac-0.25,code-permfrac-1.00,
-044,BERT base,native,code-permfrac-0.25,code-permfrac-1.00,
+044,BERT base,native,code-permfrac-0.25,code-permfrac-1.00,wikitext
 045,RoBERTa base,native,code-permfrac-0.25,code-permfrac-1.00,
-046,Mamba 130M,native,code-permfrac-0.25,code-permfrac-1.00,
+046,Mamba 130M,native,code-permfrac-0.25,code-permfrac-1.00,wikitext
 047,Mamba 370M,native,code-permfrac-0.25,code-permfrac-1.00,
 048,Mixtral 8x7B,native,code-permfrac-0.25,code-permfrac-1.00,
 049,LSTM,native,code-permfrac-0.25,code-permfrac-1.00,
@@ -51,5 +51,5 @@ task,model,native,change_a,change_b,deep_pool
 054,Whisper tiny,native,code-permfrac-0.25,code-permfrac-1.00,librispeech
 055,Whisper base,native,code-permfrac-0.25,code-permfrac-1.00,librispeech
 056,wav2vec 2.0 base,native,wave-polarity,wave-time-reverse,
-057,HuBERT base,native,wave-polarity,wave-time-reverse,
+057,HuBERT base,native,wave-polarity,wave-time-reverse,librispeech
 058,Qwen2-Audio 7B,native,code-permfrac-0.25,code-permfrac-1.00,

@@ -8,11 +8,47 @@ from plan import assignments
 class Protocol(unittest.TestCase):
     def test_matrix(self):
         rows = list(assignments())
-        self.assertEqual(Counter(r[1] for r in rows), dict(P1=27, P2=18, P3=8))
-        self.assertEqual(len(set(r[0] for r in rows)), 53)
-        self.assertEqual(sum(r[-1] for r in rows), 1736704)
-        self.assertEqual(sum(r[-2] for r in rows), 655360)
-        self.assertEqual({r[2] for r in rows}, {"015", "027", "054", "029", "055"})
+        self.assertEqual(Counter(r[1] for r in rows), dict(P1=27, P2=18, P3=8, P4=27, P5=81, P6=9))
+        self.assertEqual(len(set(r[0] for r in rows)), 170)
+        self.assertEqual(sum(r[-1] for r in rows), 5570560)
+        self.assertEqual(sum(r[-2] for r in rows), 1613824)
+        self.assertEqual(len({r[2] for r in rows}), 14)
+        self.assertEqual({r[2] for r in rows[:53]}, {"015", "027", "054", "029", "055"})
+
+    def test_stop(self):
+        from stop import decide
+        runs = list(assignments())
+        normal = runs[0][0]
+        sentinel = next(r[0] for r in runs if r[-2] == 32768)
+        def check(t, uid=normal, rise=False):
+            y = [1.]*(STEPS.index(t)+1)
+            if rise:
+                y[-5:] = [1.1]*5
+            train = [2.-i/t for i in range(t)] if rise else [1.]*t
+            return decide(uid, y, train)["reason"]
+        self.assertEqual(check(8192), "continue")
+        self.assertEqual(check(12288), "plateau")
+        self.assertEqual(check(12288, rise=True), "rebound")
+        self.assertEqual(check(12288, sentinel), "continue")
+        self.assertEqual(check(32768, sentinel), "plateau")
+        self.assertEqual(sum(r[-2]==32768 for r in runs), 9)
+
+    def test_scores(self):
+        import csv
+        import hashlib
+        from score import scores
+        steps = list(STEPS[:7])
+        raw = ("stream_id,step,loss\n" + "".join(f"a,{b},1\n" for b in steps)).encode()
+        f = forecast(steps, [1]*len(steps), 32768)
+        f.update(stream_id="a", prefix_sha256=hashlib.sha256(raw).hexdigest())
+        rows = list(csv.DictReader(raw.decode().splitlines()+["a,100,0.8", "a,150,0.7", "a,200,0.9"]))
+        out = list(scores(f, raw, rows))
+        self.assertEqual(out[1]["status"], "observed_log_undefined")
+        self.assertAlmostEqual(out[1]["absolute_pp"], 10)
+        self.assertAlmostEqual(out[6]["absolute_pp"], 30)
+        self.assertEqual(out[-1]["status"], "unreached")
+        with self.assertRaises(ValueError):
+            list(scores(f, raw, rows[:-2]+rows[-1:]))
 
     def test_forecast(self):
         b = list(STEPS[:10])

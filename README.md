@@ -2,7 +2,7 @@
 
 **当前任务 · [第四轮执行说明](round4/README.md) · [主干与表征清单](round4/tasks.csv)**
 
-主实验为 015、027、054 的跨方法大样本长训，另用 029、055 核对尺度变化。直接从第四轮说明开始，旧 ZIP 保留作协议和历史快照。
+第四轮共 14 个主干、170 条单种子轨迹，按曲线独立早停，保留 9 条长程对照。直接从第四轮说明开始，旧 ZIP 保留作协议和历史快照。
 
 [Download the research package](https://github.com/FangSen9000/Predictive-Unified-Law/blob/main/Predictive_Unified_Law_Research_2026-12-22.zip?raw=true) · [SHA-256](handoff.sha256)
 
